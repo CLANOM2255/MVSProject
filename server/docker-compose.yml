@@ -1,0 +1,17 @@
+# Optional. Only needed for the postgres profile:
+#   docker compose up -d
+#   ./gradlew bootRun --args='--spring.profiles.active=postgres'
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mvs-postgres
+    environment:
+      POSTGRES_DB: mvs_messenger
+      POSTGRES_USER: mvs
+      POSTGRES_PASSWORD: mvs_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - mvs_pgdata:/var/lib/postgresql/data
+volumes:
+  mvs_pgdata:

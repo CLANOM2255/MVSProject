@@ -1,0 +1,66 @@
+<resources>
+    <string name="app_name">MVS Messenger</string>
+
+    <!-- Welcome -->
+    <string name="welcome_title">MVS Messenger</string>
+    <string name="welcome_subtitle">Messages are encrypted on your device.\nThe server only ever sees ciphertext.</string>
+    <string name="welcome_feature_1">End-to-end AES-256-GCM encryption</string>
+    <string name="welcome_feature_2">Key agreement over ECDH P-256</string>
+    <string name="welcome_feature_3">Private key never leaves the device</string>
+    <string name="action_login">Log in</string>
+    <string name="action_register">Create account</string>
+
+    <!-- Auth -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Log in to continue your conversations</string>
+    <string name="register_title">Create account</string>
+    <string name="register_subtitle">A key pair is generated on this device during sign-up</string>
+    <string name="hint_username">Username</string>
+    <string name="hint_display_name">Your name</string>
+    <string name="hint_password">Password</string>
+    <string name="hint_password_repeat">Repeat password</string>
+    <string name="have_account">Already have an account? Log in</string>
+    <string name="no_account">No account yet? Sign up</string>
+
+    <!-- Validation -->
+    <string name="error_username_short">Username must be at least 3 characters</string>
+    <string name="error_username_chars">Letters, digits and underscore only</string>
+    <string name="error_name_empty">Please enter your name</string>
+    <string name="error_password_short">Password must be at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_network">Cannot reach the server. Make sure it is running.</string>
+    <string name="error_keys">Could not prepare encryption keys</string>
+    <string name="error_no_peer_key">This contact has no encryption key yet. They need to open the app once.</string>
+    <string name="error_key_agreement">Could not agree on an encryption key</string>
+    <string name="error_not_encrypted_yet">Encryption is not ready yet, one moment</string>
+    <string name="error_not_connected">No connection, message was not sent</string>
+    <string name="error_encrypt_failed">Could not encrypt the message</string>
+    <string name="error_image_too_large">Image is too large even after compression</string>
+    <string name="error_image_read">Could not read the selected image</string>
+
+    <!-- Contacts -->
+    <string name="chats_title">Chats</string>
+    <string name="chats_subtitle_prefix">Signed in as</string>
+    <string name="action_logout">Log out</string>
+    <string name="contact_has_key">Key received</string>
+    <string name="contact_no_key">No key yet</string>
+    <string name="contacts_empty">No other users yet.\nRegister a second account to start a conversation.</string>
+
+    <!-- Chat -->
+    <string name="hint_message">Message</string>
+    <string name="status_secure">End-to-end encrypted · AES-256-GCM</string>
+    <string name="status_connecting">Agreeing on keys…</string>
+    <string name="status_offline">Reconnecting…</string>
+    <string name="action_attach">Attach image</string>
+    <string name="action_send">Send</string>
+    <string name="undecryptable">Message could not be decrypted</string>
+    <string name="image_label">Photo</string>
+    <string name="back">Back</string>
+    <!-- Notifications -->
+    <string name="notification_channel_name">Messages</string>
+    <string name="notification_channel_description">New incoming messages</string>
+    <string name="notification_body_text">New message</string>
+    <string name="notification_body_image">Sent a photo</string>
+    <string name="notification_unknown_sender">New message</string>
+    <string name="notification_permission_rationale">Enable notifications to be told about new messages</string>
+</resources>

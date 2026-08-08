@@ -1,0 +1,43 @@
+### REST API smoke test
+### In IntelliJ or Android Studio, click the run arrow next to each request.
+### For an automated pass use test-api.ps1 instead.
+
+### 1. Register
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "viktoria",
+  "displayName": "Viktoria",
+  "password": "secret123"
+}
+
+### 2. Register a second user, needed to exercise a conversation
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "ivan",
+  "displayName": "Ivan",
+  "password": "secret123"
+}
+
+### 3. Log in
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "viktoria",
+  "password": "secret123"
+}
+
+### 4. Contact list — paste the token from the response above
+GET http://localhost:8080/api/users
+Authorization: Bearer PASTE_TOKEN_HERE
+
+### 5. Access control: without a token this must be rejected
+GET http://localhost:8080/api/users
+
+### 6. Conversation history with user 2
+GET http://localhost:8080/api/messages/2
+Authorization: Bearer PASTE_TOKEN_HERE

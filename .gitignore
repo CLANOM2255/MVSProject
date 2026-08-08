@@ -1,0 +1,32 @@
+# Build output
+build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Gradle
+.gradle/
+/local.properties
+local.properties
+
+# IDE
+*.iml
+.idea/caches
+.idea/libraries
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.kotlin/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local H2 database files
+server/data/
+*.mv.db
+*.trace.db
+
+# Personal working notes, not part of the project
+.notes/

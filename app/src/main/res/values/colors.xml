@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary">#4C6FFF</color>
+    <color name="primary_pressed">#3B5BE8</color>
+    <color name="primary_soft">#EDF1FF</color>
+    <color name="on_primary">#FFFFFF</color>
+
+    <!-- Surfaces: white base with a single soft grey for grouping -->
+    <color name="background">#FFFFFF</color>
+    <color name="surface_muted">#F5F6FA</color>
+    <color name="outline">#E8EAF0</color>
+
+    <!-- Text -->
+    <color name="text_primary">#0F1222</color>
+    <color name="text_secondary">#7A8194</color>
+    <color name="text_tertiary">#AAB0BE</color>
+
+    <!-- Status -->
+    <color name="error">#E5484D</color>
+    <color name="success">#12A594</color>
+
+    <!-- Message bubbles -->
+    <color name="bubble_incoming">#F2F4F9</color>
+    <color name="bubble_outgoing">#4C6FFF</color>
+</resources>

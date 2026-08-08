@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext HTTP is permitted for local development only, and only for loopback.
+  A production build replaces this with a config that requires HTTPS.
+
+  Worth noting: even an intercepted connection reveals nothing readable, because
+  message contents are already encrypted at the application layer.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- adb reverse makes the server appear as the device's own loopback -->
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">localhost</domain>
+        <!-- Direct host access from the emulator when adb reverse is not used -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

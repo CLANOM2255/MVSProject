@@ -1,0 +1,7 @@
+// Provisions JDK 17 automatically when the host does not have one,
+// so the build does not depend on what happens to be installed.
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+rootProject.name = 'mvs-messenger-server'

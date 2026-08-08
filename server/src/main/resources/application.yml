@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  tomcat:
+    max-http-form-post-size: 8MB
+    max-swallow-size: 8MB
+
+spring:
+  application:
+    name: mvs-messenger-server
+
+  # Default profile: file-backed H2, no infrastructure required
+  datasource:
+    url: jdbc:h2:file:./data/mvsdb;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  h2:
+    console:
+      enabled: true      # inspect the database at http://localhost:8080/h2-console
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  servlet:
+    multipart:
+      max-file-size: 8MB
+      max-request-size: 8MB
+
+app:
+  jwt:
+    # Supplied by the environment in any real deployment; the fallback exists so
+    # the project runs out of the box after a clone. HS256 needs >= 32 bytes.
+    # Override with:  APP_JWT_SECRET=<your-secret>
+    secret: ${APP_JWT_SECRET:mvs-messenger-local-development-secret-not-for-production}
+    expiration-ms: ${APP_JWT_EXPIRATION_MS:604800000}   # 7 days
+
+logging:
+  level:
+    com.mvs.messenger: DEBUG
+
+---
+# PostgreSQL profile: bootRun --args='--spring.profiles.active=postgres'
+spring:
+  config:
+    activate:
+      on-profile: postgres
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mvs_messenger
+    driver-class-name: org.postgresql.Driver
+    username: ${POSTGRES_USER:mvs}
+    password: ${POSTGRES_PASSWORD:mvs_password}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  h2:
+    console:
+      enabled: false
